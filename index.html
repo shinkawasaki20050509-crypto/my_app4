@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>マイウェブアプリ</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #333; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        canvas { background-color: #fff; }
+    </style>
+</head>
+<body>
+
+    <canvas id="gameCanvas" width="300" height="400"></canvas>
+
+    <script>
+        // サービスワーカーの登録（PWA化に必須）
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => console.log('ServiceWorker登録成功'))
+                    .catch(err => console.log('ServiceWorker登録失敗', err));
+            });
+        }
+
+        // ここにアプリやゲームのメインロジックを記述します
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = "black";
+        ctx.font = "20px Arial";
+        ctx.fillText("Hello App!", 100, 200);
+    </script>
+</body>
+</html>
